@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Hệ Thống Quản Lý Món Ăn</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background-color: #f8f9fa; padding: 20px; text-align: center; border-bottom: 2px solid #dee2e6; }
+        footer { background-color: #343a40; color: white; padding: 15px; text-align: center; position: fixed; bottom: 0; width: 100%; }
+        main { padding: 20px; margin-bottom: 60px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🍽️ Logo Nhà Hàng</h1>
+    <nav>
+        <a href="/dishes">Danh sách món ăn</a> |
+        <a href="/dishes/new">Thêm món ăn</a>
+    </nav>
+</header>
+
+<main layout:fragment="content">
+    <p>Nội dung mặc định nếu trang con không xác định fragment "content".</p>
+</main>
+<footer>
+    <p>Thông tin liên hệ: 123 Đường Ẩm Thực, Quận 1, TP.HCM | Hotline: 1900-1234</p>
+    <p>&copy; 2026 Bản quyền thuộc về Nhà Hàng</p>
+</footer>
+
+</body>
+</html>
+<!--Tiêu chí,(A) Copy-paste (Mã nguồn lặp lại),(B) Sử dụng Layout Dialect (layout:decorate)-->
+<!--Tính bảo trì,"Kém. Nếu thay đổi Header/Footer, bạn phải sửa thủ công ở tất cả các trang.",Tốt. Chỉ cần sửa một lần duy nhất tại file Layout chính.-->
+<!--Độ sạch của code,"Thấp. Các file HTML chứa quá nhiều code thừa, gây loãng nội dung chính.",Cao. File con chỉ tập trung vào phần logic và hiển thị riêng biệt.-->
+<!--Độ phức tạp cấu hình,Không cần cấu hình.,Cần cài đặt Dependency và đăng ký Bean trong Spring.-->
+<!--Tính nhất quán,"Dễ xảy ra sai sót (trang có Header mới, trang có Header cũ).",Đảm bảo 100% các trang luôn đồng nhất về giao diện khung.-->
